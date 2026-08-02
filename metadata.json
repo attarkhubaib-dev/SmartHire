@@ -1,0 +1,8 @@
+{
+  "name": "SmartHire — AI Resume Analyzer & Interview Coach",
+  "description": "AI-powered resume match analyzer, bullet point rewriter, and interview coach built with Neumorphic UI design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

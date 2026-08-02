@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-space: 'Space Mono', monospace;
+    --font-jetbrains: 'JetBrains Mono', monospace;
+  }
+  
+  body {
+    font-family: var(--font-space);
+    background-color: #E7E5E4;
+    color: #1E2938;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #fefefe;
+    opacity: 0.4;
+    background-image: radial-gradient(circle at center center, #d4d4d4, #fefefe), repeating-radial-gradient(circle at center center, #d4d4d4, #d4d4d4, 26px, transparent 52px, transparent 26px);
+    background-blend-mode: multiply;
+  }
+}
+
+/* Custom Font Utilities */
+.font-space {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-jetbrains {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Neumorphic UI Design Primitives */
+/* Extruded soft card / panel */
+.neu-flat {
+  background: #E7E5E4;
+  box-shadow: 7px 7px 16px rgba(163, 177, 198, 0.55), 
+              -7px -7px 16px rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+}
+
+.neu-flat-sm {
+  background: #E7E5E4;
+  box-shadow: 4px 4px 10px rgba(163, 177, 198, 0.5), 
+              -4px -4px 10px rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+}
+
+/* Inset / Recessed shadow for inputs, textareas, active cards */
+.neu-inset {
+  background: #E7E5E4;
+  box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.6), 
+              inset -4px -4px 8px rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+}
+
+.neu-inset-sm {
+  background: #E7E5E4;
+  box-shadow: inset 2px 2px 5px rgba(163, 177, 198, 0.55), 
+              inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+}
+
+/* Interactive Button Extruded vs Pressed */
+.neu-button {
+  background: #E7E5E4;
+  box-shadow: 5px 5px 12px rgba(163, 177, 198, 0.55), 
+              -5px -5px 12px rgba(255, 255, 255, 0.85);
+  transition: all 0.15s ease-in-out;
+  border-radius: 8px;
+}
+
+.neu-button:hover {
+  box-shadow: 7px 7px 16px rgba(163, 177, 198, 0.65), 
+              -7px -7px 16px rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+}
+
+.neu-button:active, .neu-button-active {
+  box-shadow: inset 3px 3px 6px rgba(163, 177, 198, 0.6), 
+              inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+  transform: translateY(0);
+}
+
+/* Primary #006666 Tactile Button */
+.neu-primary {
+  background: #006666;
+  color: #FFFFFF;
+  box-shadow: 5px 5px 14px rgba(0, 102, 102, 0.35), 
+              -3px -3px 10px rgba(255, 255, 255, 0.7);
+  transition: all 0.15s ease-in-out;
+  border-radius: 8px;
+}
+
+.neu-primary:hover:not(:disabled) {
+  background: #005555;
+  box-shadow: 6px 6px 18px rgba(0, 102, 102, 0.45), 
+              -4px -4px 12px rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+}
+
+.neu-primary:active:not(:disabled) {
+  box-shadow: inset 3px 3px 8px rgba(0, 40, 40, 0.6), 
+              inset -2px -2px 6px rgba(0, 120, 120, 0.4);
+  transform: translateY(0);
+}
+
+.neu-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Tactile Circle Badge / Gauge */
+.neu-circle {
+  background: #E7E5E4;
+  box-shadow: 8px 8px 18px rgba(163, 177, 198, 0.55), 
+              -8px -8px 18px rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+.neu-circle-inset {
+  background: #E7E5E4;
+  box-shadow: inset 5px 5px 10px rgba(163, 177, 198, 0.6), 
+              inset -5px -5px 10px rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E7E5E4;
+  box-shadow: inset 2px 2px 4px rgba(163, 177, 198, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: #006666;
+  border-radius: 4px;
+}
